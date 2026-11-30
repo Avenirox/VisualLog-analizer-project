@@ -151,7 +151,7 @@ function AnalyzeMain({ fileElement }: FileElementProp) {
                     <div className="absolute -left-20 -top-20 w-[900px] h-[800px] bg-emerald-600/30 rounded-full blur-[80px]" />
                     <div className="absolute -bottom-20 -right-20 w-[900px] h-[800px] bg-vl-primary/20 rounded-full blur-[80px]" />
                 </div>
-                <div className="md:grid md:grid-cols-[80%_1fr] flex flex-col items-center justify-center gap-10 flex-1 min-h-0">
+                <div className="md:grid md:grid-cols-[80%_1fr] flex flex-col items-center justify-center md:mt-20 gap-10 flex-1 min-h-0">
                     <LogViewer 
                         textEl={textEl}
                         setTextEl={setTextEl}
