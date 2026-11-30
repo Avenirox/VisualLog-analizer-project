@@ -1,19 +1,36 @@
 //IMPORTS
 const express = require('express');
 const cors = require('cors');
+const rateLimit = require('express-rate-limit')
 require('dotenv').config()
 
 //settings
 const app = express();//express app
-app.use(cors());
+app.use(cors({
+  origin: 'https://visuallog.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true
+}));
 app.use(express.json());
+app.set('trust proxy', 1);
+
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: {
+    error: 'IP limit reached.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 
 const PORT = 3000;//PORT FOR SERVER (3000 - default)
 //groq API KEY (create it in a .env file)
 const groqAPI = process.env.GROQ_API_KEY
 
 //AI groq ANALYZE ENDPOINT
-app.post('/api/analyzeAI', async (req, res) => {
+app.post('/api/analyzeAI', apiLimiter, async (req, res) => {
     const prompt = req.body.prompt;//prompt from user
     const language = req.body.lang || 'en';//app language
     
