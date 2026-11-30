@@ -417,7 +417,7 @@ export async function handleFetchToServerEndpoint({ selectedIndexes, language, f
 
     //fetching
     try {
-        const serverAddress = 'http://192.168.100.100:3000';//HERE! You must change it to your backend server adress!!!
+        const serverAddress = 'https://visuallog-backend.onrender.com';//HERE! You must change it to your backend server adress!!!
         const response = await fetch(serverAddress + '/api/analyzeAI', {
             method: "POST",
             headers: {
